@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 1. Физика и её роль в познании окружающего мира</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Auth Modal */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .auth-modal {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlide 0.5s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .auth-modal h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .auth-modal p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .auth-modal input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .auth-modal input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .auth-modal .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+        }
+
+        .auth-error {
+            color: #dc3545;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* User Info Bar */
+        .user-bar {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .btn-logout {
+            background: #f0f0f0;
+            color: #666;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .lesson-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: #f0f4ff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section h3 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin: 20px 0 15px 0;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            font-size: 1.1em;
+            color: #444;
+        }
+
+        .note {
+            background: #fff9e6;
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .note-title {
+            font-weight: bold;
+            color: #b8860b;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .demo-box {
+            background: #f0fff0;
+            border: 2px solid #32cd32;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .demo-box h4 {
+            color: #228b22;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 2px solid #667eea;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f0f4ff;
+        }
+
+        .interactive-section {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .interactive-section h2 {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        .task {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .task h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .drag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+            min-height: 60px;
+            padding: 15px;
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            background: #f8f9ff;
+        }
+
+        .drag-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: grab;
+            font-weight: bold;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .drag-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .drag-item:active {
+            cursor: grabbing;
+        }
+
+        .drop-zones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .drop-zone {
+            background: white;
+            border: 3px dashed #ccc;
+            border-radius: 15px;
+            padding: 15px;
+            min-height: 100px;
+            transition: all 0.3s;
+        }
+
+        .drop-zone:hover {
+            border-color: #667eea;
+        }
+
+        .drop-zone.highlight {
+            background: #e8f4ff;
+            border-color: #667eea;
+        }
+
+        .drop-zone h5 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        .drop-zone .items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .quiz-question {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .quiz-question h5 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea20;
+        }
+
+        .option.correct {
+            border-color: #32cd32;
+            background: #32cd3220;
+            color: #228b22;
+        }
+
+        .option.incorrect {
+            border-color: #ff6b6b;
+            background: #ff6b6b20;
+            color: #dc143c;
+        }
+
+        .fill-blank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .fill-blank input {
+            width: 200px;
+            padding: 10px 15px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .fill-blank input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(118, 75, 162, 0.3);
+        }
+
+        .fill-blank input.correct {
+            border-color: #32cd32;
+            background: #f0fff0;
+        }
+
+        .fill-blank input.incorrect {
+            border-color: #ff6b6b;
+            background: #fff0f0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #ff6b6b 0%, #dc143c 100%);
+            margin-left: 10px;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+            margin-left: 10px;
+        }
+
+        .score {
+            background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .result-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .result-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #32cd32, #228b22);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .fun-fact {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .fun-fact h4 {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Report Section */
+        .report-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .report-section h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+        }
+
+        .upload-status {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .upload-status.success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            display: block;
+        }
+
+        .upload-status.error {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            display: block;
+        }
+
+        .upload-status.loading {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            display: block;
+        }
+
+        .image-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            word-break: break-all;
+        }
+
+        .image-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hidden report for screenshot */
+        #reportForScreenshot {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            width: 800px;
+            background: white;
+            padding: 40px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: none;
+        }
+
+        #reportForScreenshot h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        #reportForScreenshot .report-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        #reportForScreenshot .report-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        #reportForScreenshot .report-block {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        #reportForScreenshot .report-block h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        #reportForScreenshot .report-block p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        #reportForScreenshot .score-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #reportForScreenshot .score-display h2 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        #reportForScreenshot .score-display p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        #reportForScreenshot .footer-report {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .lesson-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .drop-zones {
+                grid-template-columns: 1fr;
+            }
+
+            #reportForScreenshot .report-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Modal -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-modal">
+            <h2>👋 Добро пожаловать!</h2>
+            <p>Введите ваше имя для начала урока</p>
+            <input type="text" id="nameInput" placeholder="Ваше имя" maxlength="30">
+            <div class="auth-error" id="authError">Пожалуйста, введите имя</div>
+            <button class="btn" onclick="login()">Начать урок</button>
+        </div>
+    </div>
+
+    <div class="container" id="mainContent" style="display: none;">
+        <!-- User Bar -->
+        <div class="user-bar">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar"></div>
+                <span class="user-name" id="userName"></span>
+            </div>
+            <button class="btn-logout" onclick="logout()">Выйти</button>
+        </div>
+
+        <!-- Заголовок урока -->
+        <div class="header">
+            <h1>УРОК 1. Физика и её роль в познании окружающего мира</h1>
+            <div class="lesson-info">
+                <div class="info-item">📚 Класс: 7</div>
+                <div class="info-item">🔬 Предмет: Физика</div>
+                <div class="info-item">⏱️ Время: 45 минут</div>
+                <div class="info-item">📝 Тип: Урок открытия нового знания</div>
+            </div>
+        </div>
+
+        <!-- Цели урока -->
+        <div class="section">
+            <h2>🎯 Цели урока</h2>
+            <ul style="padding-left: 25px; line-height: 1.8;">
+                <li>Познакомиться с физикой как наукой о природе</li>
+                <li>Научиться различать физические явления и классифицировать их</li>
+                <li>Сформировать представление о роли физики в познании окружающего мира</li>
+                <li>Развивать познавательный интерес к изучению физики</li>
+            </ul>
+        </div>
+
+        <!-- Эпиграф -->
+        <div class="quote">
+            «Физика — это наука, которая начинается с удивления»
+        </div>
+
+        <!-- Что такое физика -->
+        <div class="section">
+            <h2>📖 3.1. Что такое физика?</h2>
+            <p style="font-size: 1.1em; line-height: 1.8;">
+                <strong>Физика</strong> (от греч. «physзis» — природа) — наука о природе, изучающая наиболее общие и простейшие законы, которым подчиняются все явления в окружающем нас мире.
+            </p>
+            <p style="margin-top: 15px; line-height: 1.8;">
+                Физика — одна из древнейших наук. Зародилась она ещё в Древнем Египте и Вавилоне (около 5000 лет назад). Название ей дал древнегреческий учёный <strong>Аристотель</strong> (384–322 гг. до н.э.).
+            </p>
+
+            <div class="note">
+                <div class="note-title">📝 Запись в тетрадь:</div>
+                <ul style="padding-left: 25px; line-height: 1.8;">
+                    <li>Физика — наука о природе</li>
+                    <li>Изучает наиболее общие законы природы</li>
+                    <li>Древнегреческое слово «physзis» означает «природа»</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Что такое явление -->
+        <div class="section">
+            <h2>🌍 3.2. Что такое явление?</h2>
+            <p style="font-size: 1.1em; line-height: 1.8;">
+                <strong>Явление</strong> — это любой процесс, происходящий в природе.
+            </p>
+            <p style="margin-top: 15px; line-height: 1.8;">
+                Нас окружает огромное множество явлений: свечение Солнца, дождь, гром, движение машин, работа телефона, рост деревьев.
+            </p>
+
+            <div class="demo-box">
+                <h4>🔬 Демонстрация 1</h4>
+                <p>Магнит притягивает металлические предметы (булавку, скрепку).</p>
+                <p style="margin-top: 10px; color: #228b22;"><em>Вопрос: Что мы наблюдаем? Это явление или нет? Какое оно?</em></p>
+            </div>
+
+            <div class="demo-box">
+                <h4>🔬 Демонстрация 2</h4>
+                <p>Карандаш, опущенный в стакан с водой, выглядит как сломанный.</p>
+                <p style="margin-top: 10px; color: #228b22;"><em>Вопрос: Какое явление мы видим?</em></p>
+            </div>
+
+            <div class="note">
+                <div class="note-title">📝 Запись в тетрадь:</div>
+                <ul style="padding-left: 25px; line-height: 1.8;">
+                    <li><strong>Явление</strong> — процесс, происходящий в природе</li>
+                    <li>Все явления можно разделить на группы</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Классификация физических явлений -->
+        <div class="section">
+            <h2>📊 3.3. Классификация физических явлений</h2>
+            <p style="font-size: 1.1em; line-height: 1.8;">
+                Все явления в природе можно разделить на <strong>физические</strong> и <strong>нефизические</strong>.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0;">
+                <div style="background: #e8f4ff; padding: 20px; border-radius: 15px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #667eea;">Физические явления</h4>
+                    <p style="margin-top: 10px;">Явления, при которых вещество не изменяет своей природы (не превращается в другое вещество). Изучает физика.</p>
+                </div>
+                <div style="background: #fff0f0; padding: 20px; border-radius: 15px; border-left: 5px solid #ff6b6b;">
+                    <h4 style="color: #ff6b6b;">Нефизические явления</h4>
+                    <p style="margin-top: 10px;">Явления, при которых вещество изменяет свою природу (химические реакции, жизненные процессы). Изучает химия, биология и другие науки.</p>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Группа</th>
+                        <th>Примеры</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Механические</strong></td>
+                        <td>Движение тел, падение предметов, вращение колёс, волны</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Тепловые</strong></td>
+                        <td>Нагревание и охлаждение тел, плавление льда, испарение воды</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Электрические</strong></td>
+                        <td>Молния, искра, работа лампочки, зарядка телефона</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Магнитные</strong></td>
+                        <td>Действие магнита, компас, магнитные бури</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Световые</strong></td>
+                        <td>Свечение лампочки, радуга, отражение в зеркале, лазерный луч</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Звуковые</strong></td>
+                        <td>Разговор, музыка, гром, эхо</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note">
+                <div class="note-title">📝 Запись в тетрадь:</div>
+                <ul style="padding-left: 25px; line-height: 1.8;">
+                    <li><strong>Физические явления</strong> — явления, не изменяющие природу вещества</li>
+                    <li><strong>Механические</strong> — движение, волны</li>
+                    <li><strong>Тепловые</strong> — нагревание, плавление, испарение</li>
+                    <li><strong>Электрические</strong> — молния, ток</li>
+                    <li><strong>Магнитные</strong> — магнит, компас</li>
+                    <li><strong>Световые</strong> — свет, радуга</li>
+                    <li><strong>Звуковые</strong> — звук, эхо</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Интерактивные задания -->
+        <div class="interactive-section">
+            <h2>🎮 Интерактивные задания</h2>
+
+            <!-- Задание 1: Drag and Drop -->
+            <div class="task">
+                <h4>Задание 1. Распределите явления по группам (перетащите элементы)</h4>
+
+                <div class="drag-container" id="dragSource">
+                    <div class="drag-item" draggable="true" data-type="mechanical">Полёт мяча</div>
+                    <div class="drag-item" draggable="true" data-type="thermal">Тает лёд</div>
+                    <div class="drag-item" draggable="true" data-type="electric">Молния</div>
+                    <div class="drag-item" draggable="true" data-type="magnetic">Действие компаса</div>
+                    <div class="drag-item" draggable="true" data-type="light">Радуга</div>
+                    <div class="drag-item" draggable="true" data-type="sound">Гром</div>
+                    <div class="drag-item" draggable="true" data-type="mechanical">Вращение колеса</div>
+                    <div class="drag-item" draggable="true" data-type="thermal">Кипение воды</div>
+                    <div class="drag-item" draggable="true" data-type="electric">Работа лампочки</div>
+                    <div class="drag-item" draggable="true" data-type="sound">Эхо</div>
+                </div>
+
+                <div class="drop-zones">
+                    <div class="drop-zone" data-zone="mechanical">
+                        <h5>⚙️ Механические</h5>
+                        <div class="items"></div>
+                    </div>
+                    <div class="drop-zone" data-zone="thermal">
+                        <h5>🌡️ Тепловые</h5>
+                        <div class="items"></div>
+                    </div>
+                    <div class="drop-zone" data-zone="electric">
+                        <h5>⚡ Электрические</h5>
+                        <div class="items"></div>
+                    </div>
+                    <div class="drop-zone" data-zone="magnetic">
+                        <h5>🧲 Магнитные</h5>
+                        <div class="items"></div>
+                    </div>
+                    <div class="drop-zone" data-zone="light">
+                        <h5>💡 Световые</h5>
+                        <div class="items"></div>
+                    </div>
+                    <div class="drop-zone" data-zone="sound">
+                        <h5>🔊 Звуковые</h5>
+                        <div class="items"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-check" onclick="checkDragDrop()">Проверить</button>
+                    <button class="btn btn-reset" onclick="resetDragDrop()">Сбросить</button>
+                </div>
+
+                <div class="result-message" id="dragResult"></div>
+            </div>
+
+            <!-- Задание 2: Викторина -->
+            <div class="task">
+                <h4>Задание 2. Викторина: выберите правильный ответ</h4>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quizProgress"></div>
+                </div>
+
+                <div id="quizContainer">
+                    <div class="quiz-question" data-correct="2">
+                        <h5>1. Что такое физика?</h5>
+                        <div class="options">
+                            <div class="option" data-value="1">Наука о живых организмах</div>
+                            <div class="option" data-value="2">Наука о природе и законах мира</div>
+                            <div class="option" data-value="3">Наука о химических реакциях</div>
+                            <div class="option" data-value="4">Наука о космосе</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="3">
+                        <h5>2. К какому типу относится явление «падение камня»?</h5>
+                        <div class="options">
+                            <div class="option" data-value="1">Тепловое</div>
+                            <div class="option" data-value="2">Электрическое</div>
+                            <div class="option" data-value="3">Механическое</div>
+                            <div class="option" data-value="4">Световое</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="1">
+                        <h5>3. Какое явление происходит при включении лампочки?</h5>
+                        <div class="options">
+                            <div class="option" data-value="1">Электрическое</div>
+                            <div class="option" data-value="2">Звуковое</div>
+                            <div class="option" data-value="3">Магнитное</div>
+                            <div class="option" data-value="4">Тепловое</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="4">
+                        <h5>4. Что такое «явление»?</h5>
+                        <div class="options">
+                            <div class="option" data-value="1">Предмет изучения физики</div>
+                            <div class="option" data-value="2">Вещество природы</div>
+                            <div class="option" data-value="3">Физическая единица</div>
+                            <div class="option" data-value="4">Любой процесс в природе</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="2">
+                        <h5>5. Какое явление — действие магнита?</h5>
+                        <div class="options">
+                            <div class="option" data-value="1">Световое</div>
+                            <div class="option" data-value="2">Магнитное</div>
+                            <div class="option" data-value="3">Электрическое</div>
+                            <div class="option" data-value="4">Звуковое</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-check" onclick="checkQuiz()">Проверить викторину</button>
+                    <button class="btn btn-reset" onclick="resetQuiz()">Сбросить</button>
+                </div>
+
+                <div class="score" id="quizScore"></div>
+                <div class="result-message" id="quizResult"></div>
+            </div>
+
+            <!-- Задание 3: Заполнение пропусков -->
+            <div class="task">
+                <h4>Задание 3. Заполните пропуски</h4>
+
+                <div class="fill-blank">
+                    <span>1. Физика — наука о</span>
+                    <input type="text" id="blank1" placeholder="ответ">
+                    <span>.</span>
+                </div>
+
+                <div class="fill-blank">
+                    <span>2. Движение тела — явление</span>
+                    <input type="text" id="blank2" placeholder="ответ">
+                    <span>.</span>
+                </div>
+
+                <div class="fill-blank">
+                    <span>3. Молния — явление</span>
+                    <input type="text" id="blank3" placeholder="ответ">
+                    <span>.</span>
+                </div>
+
+                <div class="fill-blank">
+                    <span>4. Радуга — явление</span>
+                    <input type="text" id="blank4" placeholder="ответ">
+                    <span>.</span>
+                </div>
+
+                <div class="fill-blank">
+                    <span>5. Гром — явление</span>
+                    <input type="text" id="blank5" placeholder="ответ">
+                    <span>.</span>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-check" onclick="checkBlanks()">Проверить</button>
+                    <button class="btn btn-reset" onclick="resetBlanks()">Сбросить</button>
+                </div>
+
+                <div class="result-message" id="blankResult"></div>
+            </div>
+        </div>
+
+        <!-- Интересные факты -->
+        <div class="section">
+            <h2>🌟 Интересные факты о физике</h2>
+
+            <div class="fun-fact">
+                <h4>🏛️ История</h4>
+                <p>Древнеегипетские жрецы знали свойства линз более 4000 лет назад.</p>
+            </div>
+
+            <div class="fun-fact">
+                <h4>👨‍🔬 Первый физик</h4>
+                <p>Первым учёным-физиком считают Фалеса Милетского (624–547 гг. до н.э.).</p>
+            </div>
+
+            <div class="fun-fact">
+                <h4>🌌 Повсюду</h4>
+                <p>Законы физики работают повсюду: от атомов до галактик.</p>
+            </div>
+
+            <div class="fun-fact">
+                <h4>🔗 Межпредметные связи</h4>
+                <p>Физика лежит в основе всех естественных наук: химии, биологии, астрономии, географии.</p>
+            </div>
+        </div>
+
+        <!-- Домашнее задание -->
+        <div class="section">
+            <h2>📚 Домашнее задание</h2>
+            <ol style="padding-left: 25px; line-height: 2;">
+                <li>Прочитать учебник: раздел «Физика и её роль в познании окружающего мира».</li>
+                <li>Выучить записи в тетради: определение физики, виды физических явлений.</li>
+                <li><strong>Творческое задание:</strong> Найдите в своём доме или квартире 10 примеров физических явлений и запишите их в тетрадь, указав группу каждого явления.</li>
+            </ol>
+        </div>
+
+        <!-- Итог урока -->
+        <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2 style="color: white; border-bottom-color: white;">📝 Итог урока</h2>
+            <div class="quote" style="background: rgba(255,255,255,0.2); border-left-color: white; color: white;">
+                Физика — наука о природе. Все явления природы можно разделить на группы: механические, тепловые, электрические, магнитные, световые и звуковые.
+            </div>
+        </div>
+
+        <!-- Отправка результатов -->
+        <div class="report-section">
+            <h2>📤 Отправка результатов</h2>
+            <p style="color: #666; margin-bottom: 20px;">Сгенерируйте отчёт и загрузите на Яндекс Диск</p>
+
+            <button class="btn btn-download" onclick="generateReport()">📋 Сгенерировать отчёт</button>
+
+            <div class="upload-status" id="uploadStatus"></div>
+
+            <div id="reportResult" style="margin-top: 20px; display: none;">
+                <p style="color: #32cd32; font-weight: bold; font-size: 1.1em;">✅ Отчёт готов!</p>
+
+                <div style="margin-top: 20px;">
+                    <p style="color: #666; margin-bottom: 15px;">Картинка скачалась на компьютер. Теперь:</p>
+                    <ol style="text-align: left; max-width: 400px; margin: 0 auto; color: #555; line-height: 2;">
+                        <li>Откройте <a href="https://disk.yandex.ru/client/disk" target="_blank" style="color: #667eea;">Яндекс Диск</a></li>
+                        <li>Перейдите в папку <strong>Физика_уроки</strong></li>
+                        <li>Нажмите <strong>Загрузить</strong> и выберите скачанную картинку</li>
+                    </ol>
+                </div>
+
+                <a id="imageLink" href="#" target="_blank" class="image-link" style="margin-top: 20px;">
+                    🖼️ Открыть изображение отчёта
+                </a>
+            </div>
+
+            <p style="color: #888; margin-top: 20px; font-size: 0.85em;">
+                Файл автоматически скачается. Загрузите его в папку на Яндекс Диске
+            </p>
+        </div>
+
+        <div class="footer">
+            Урок разработан на основе Федеральной рабочей программы основного общего образования по физике (базовый уровень) для 7–9 классов (2025 г.)
+        </div>
+    </div>
+
+    <!-- Hidden Report for Screenshot -->
+    <div id="reportForScreenshot">
+        <div class="report-header">
+            <h1>📋 Отчёт по уроку физики</h1>
+            <p style="color: #666; font-size: 1.1em;">Урок 1. Физика и её роль в познании окружающего мира</p>
+        </div>
+
+        <div class="report-content">
+            <div class="report-block">
+                <h3>👨‍🎓 Ученик</h3>
+                <p id="reportName">-</p>
+            </div>
+            <div class="report-block">
+                <h3>📅 Дата</h3>
+                <p id="reportDate">-</p>
+            </div>
+            <div class="report-block">
+                <h3>📝 Задание 1: Классификация</h3>
+                <p id="reportTask1">Не выполнено</p>
+            </div>
+            <div class="report-block">
+                <h3>❓ Задание 2: Викторина</h3>
+                <p id="reportTask2">Не выполнено</p>
+            </div>
+            <div class="report-block">
+                <h3>✏️ Задание 3: Пропуски</h3>
+                <p id="reportTask3">Не выполнено</p>
+            </div>
+            <div class="report-block">
+                <h3>📊 Общий результат</h3>
+                <p id="reportTotal">-</p>
+            </div>
+        </div>
+
+        <div class="score-display">
+            <h2 id="reportScore">0 / 0</h2>
+            <p id="reportPercent">0% правильных ответов</p>
+        </div>
+
+        <div class="footer-report">
+            <p>Сгенерировано автоматически • Физика 7 класс</p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables for results
+        let results = {
+            task1: { correct: 0, total: 10 },
+            task2: { correct: 0, total: 5 },
+            task3: { correct: 0, total: 5 }
+        };
+
+        // Upload service: catbox.moe (no API key needed)
+
+        // Auth functions
+        function checkAuth() {
+            const name = localStorage.getItem('physicsUserName');
+            if (name) {
+                showMainContent(name);
+            }
+        }
+
+        function login() {
+            const nameInput = document.getElementById('nameInput');
+            const error = document.getElementById('authError');
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                error.style.display = 'block';
+                nameInput.style.borderColor = '#dc3545';
+                return;
+            }
+
+            localStorage.setItem('physicsUserName', name);
+            showMainContent(name);
+        }
+
+        function showMainContent(name) {
+            document.getElementById('authOverlay').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+
+            document.getElementById('userName').textContent = name;
+            document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+        }
+
+        function logout() {
+            localStorage.removeItem('physicsUserName');
+            document.getElementById('authOverlay').style.display = 'flex';
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('nameInput').value = '';
+        }
+
+        // Enter key support for auth
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+
+        // Drag and Drop functionality
+        let draggedItem = null;
+
+        document.querySelectorAll('.drag-item').forEach(item => {
+            item.addEventListener('dragstart', function(e) {
+                draggedItem = this;
+                e.dataTransfer.effectAllowed = 'move';
+                this.style.opacity = '0.5';
+            });
+
+            item.addEventListener('dragend', function() {
+                this.style.opacity = '1';
+                draggedItem = null;
+            });
+        });
+
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('highlight');
+            });
+
+            zone.addEventListener('dragleave', function() {
+                this.classList.remove('highlight');
+            });
+
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('highlight');
+
+                if (draggedItem) {
+                    const itemsContainer = this.querySelector('.items');
+                    itemsContainer.appendChild(draggedItem);
+                }
+            });
+        });
+
+        // Also allow dropping back to source
+        const dragSource = document.getElementById('dragSource');
+        dragSource.addEventListener('dragover', function(e) {
+            e.preventDefault();
+        });
+
+        dragSource.addEventListener('drop', function(e) {
+            e.preventDefault();
+            if (draggedItem) {
+                this.appendChild(draggedItem);
+            }
+        });
+
+        function checkDragDrop() {
+            let correct = 0;
+            let total = 10;
+
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                const zoneType = zone.dataset.zone;
+                const items = zone.querySelectorAll('.drag-item');
+
+                items.forEach(item => {
+                    if (item.dataset.type === zoneType) {
+                        correct++;
+                        item.style.background = 'linear-gradient(135deg, #32cd32 0%, #228b22 100%)';
+                    } else {
+                        item.style.background = 'linear-gradient(135deg, #ff6b6b 0%, #dc143c 100%)';
+                    }
+                });
+            });
+
+            results.task1 = { correct, total };
+
+            const result = document.getElementById('dragResult');
+            result.style.display = 'block';
+
+            if (correct === total) {
+                result.className = 'result-message success';
+                result.innerHTML = '🎉 Отлично! Все явления распределены правильно! (' + correct + '/' + total + ')';
+            } else {
+                result.className = 'result-message error';
+                result.innerHTML = '❌ Правильно ' + correct + ' из ' + total + '. Попробуйте ещё раз!';
+            }
+        }
+
+        function resetDragDrop() {
+            const source = document.getElementById('dragSource');
+            document.querySelectorAll('.drag-item').forEach(item => {
+                item.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                source.appendChild(item);
+            });
+            document.getElementById('dragResult').style.display = 'none';
+            results.task1 = { correct: 0, total: 10 };
+        }
+
+        // Quiz functionality
+        document.querySelectorAll('.quiz-question .option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.quiz-question');
+                question.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        function checkQuiz() {
+            let correct = 0;
+            const total = 5;
+
+            document.querySelectorAll('.quiz-question').forEach(question => {
+                const correctAnswer = question.dataset.correct;
+                const selected = question.querySelector('.option.selected');
+                const options = question.querySelectorAll('.option');
+
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                    if (opt.dataset.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    }
+                });
+
+                if (selected && selected.dataset.value === correctAnswer) {
+                    correct++;
+                } else if (selected) {
+                    selected.classList.add('incorrect');
+                }
+            });
+
+            results.task2 = { correct, total };
+
+            const scoreEl = document.getElementById('quizScore');
+            scoreEl.style.display = 'block';
+            scoreEl.innerHTML = 'Ваш результат: ' + correct + ' из ' + total;
+
+            const progress = document.getElementById('quizProgress');
+            progress.style.width = (correct / total * 100) + '%';
+
+            const result = document.getElementById('quizResult');
+            result.style.display = 'block';
+
+            if (correct === total) {
+                result.className = 'result-message success';
+                result.innerHTML = '🎉 Превосходно! Вы完美 знаете материал!';
+            } else if (correct >= 3) {
+                result.className = 'result-message success';
+                result.innerHTML = '👍 Хороший результат! Можно лучше.';
+            } else {
+                result.className = 'result-message error';
+                result.innerHTML = '📚 Нужно повторить материал. Попробуйте ещё раз!';
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('.quiz-question .option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            document.getElementById('quizScore').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'none';
+            document.getElementById('quizProgress').style.width = '0%';
+            results.task2 = { correct: 0, total: 5 };
+        }
+
+        // Fill blanks functionality
+        function checkBlanks() {
+            const answers = {
+                blank1: ['природе', 'природа'],
+                blank2: ['механическое', 'механическое явление'],
+                blank3: ['электрическое', 'электрическое явление'],
+                blank4: ['световое', 'световое явление'],
+                blank5: ['звуковое', 'звуковое явление']
+            };
+
+            let correct = 0;
+            const total = 5;
+
+            for (const [id, validAnswers] of Object.entries(answers)) {
+                const input = document.getElementById(id);
+                const value = input.value.trim().toLowerCase();
+
+                if (validAnswers.some(ans => value.includes(ans.toLowerCase()))) {
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                    correct++;
+                } else {
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                }
+            }
+
+            results.task3 = { correct, total };
+
+            const result = document.getElementById('blankResult');
+            result.style.display = 'block';
+
+            if (correct === total) {
+                result.className = 'result-message success';
+                result.innerHTML = '🎉 Отлично! Все ответы правильные!';
+            } else {
+                result.className = 'result-message error';
+                result.innerHTML = 'Правильно ' + correct + ' из ' + total + '. Проверьте подчёркнутые ответы.';
+            }
+        }
+
+        function resetBlanks() {
+            for (let i = 1; i <= 5; i++) {
+                const input = document.getElementById('blank' + i);
+                input.value = '';
+                input.classList.remove('correct', 'incorrect');
+            }
+            document.getElementById('blankResult').style.display = 'none';
+            results.task3 = { correct: 0, total: 5 };
+        }
+
+        // Generate Report and Download
+        async function generateReport() {
+            const userName = localStorage.getItem('physicsUserName') || 'Ученик';
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('ru-RU') + ' ' + now.toLocaleTimeString('ru-RU');
+
+            // Update report content
+            document.getElementById('reportName').textContent = userName;
+            document.getElementById('reportDate').textContent = dateStr;
+            document.getElementById('reportTask1').textContent =
+                results.task1.correct + ' из ' + results.task1.total + ' правильных';
+            document.getElementById('reportTask2').textContent =
+                results.task2.correct + ' из ' + results.task2.total + ' правильных';
+            document.getElementById('reportTask3').textContent =
+                results.task3.correct + ' из ' + results.task3.total + ' правильных';
+
+            const totalCorrect = results.task1.correct + results.task2.correct + results.task3.correct;
+            const totalQuestions = results.task1.total + results.task2.total + results.task3.total;
+            const percent = Math.round((totalCorrect / totalQuestions) * 100);
+
+            document.getElementById('reportTotal').textContent =
+                totalCorrect + ' из ' + totalQuestions + ' (' + percent + '%)';
+            document.getElementById('reportScore').textContent = totalCorrect + ' / ' + totalQuestions;
+            document.getElementById('reportPercent').textContent = percent + '% правильных ответов';
+
+            // Show loading status
+            const statusEl = document.getElementById('uploadStatus');
+            statusEl.className = 'upload-status loading';
+            statusEl.innerHTML = '⏳ Генерация отчёта...';
+            statusEl.style.display = 'block';
+            document.getElementById('reportResult').style.display = 'none';
+
+            // Generate screenshot
+            const reportEl = document.getElementById('reportForScreenshot');
+            reportEl.style.left = '0';
+            reportEl.style.position = 'relative';
+            reportEl.style.display = 'block';
+            reportEl.style.width = '800px';
+
+            try {
+                const canvas = await html2canvas(reportEl, {
+                    backgroundColor: '#ffffff',
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: true
+                });
+
+                // Hide report element
+                reportEl.style.left = '-9999px';
+                reportEl.style.position = 'absolute';
+                reportEl.style.display = 'none';
+
+                const fileName = 'Физика_Урок1_' + userName + '_' + now.toISOString().slice(0,10) + '.png';
+
+                // Download the image
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                // Show success
+                statusEl.className = 'upload-status success';
+                statusEl.innerHTML = '✅ Картинка скачалась на компьютер!';
+                document.getElementById('reportResult').style.display = 'block';
+
+                // Set image link for preview
+                document.getElementById('imageLink').href = canvas.toDataURL('image/png');
+                document.getElementById('imageLink').target = '_blank';
+
+            } catch (error) {
+                console.error('Error:', error);
+                statusEl.className = 'upload-status error';
+                statusEl.innerHTML = '❌ Ошибка: ' + error.message;
+            }
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>
